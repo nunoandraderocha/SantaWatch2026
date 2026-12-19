@@ -20,3 +20,8 @@ test("a tabela de eventos tem seis marcos ordenados", () => {
   assert.equal(EVENTS.length, 6);
   assert.deepEqual(EVENTS.map(e => e.id), ["horizon", "port", "beach", "approach", "arrival", "departure"]);
 });
+
+test("não activa a operação noutras datas", () => {
+  assert.equal(getEventIndex(local(19, 23, 45)), -1);
+  assert.equal(getEventIndex(new Date(2027, 0, 1, 0, 2)), -1);
+});
