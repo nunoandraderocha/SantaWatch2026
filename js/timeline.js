@@ -8,21 +8,24 @@ export const EVENTS = [
 ];
 
 export function getEventIndex(date) {
+  const month = date.getMonth();
+  const day = date.getDate();
   const hour = date.getHours();
   const minute = date.getMinutes();
   const current = hour * 60 + minute;
-  if (hour < 23 || (hour === 23 && minute < 35)) return -1;
-  if (hour === 23) {
+  if (month !== 11) return -1;
+  if (day === 24 && hour === 23) {
+    if (current < EVENTS[0].minute) return -1;
     let index = -1;
-    EVENTS.forEach((event, i) => { if (event.minute <= current) index = i; });
+    EVENTS.forEach((event, i) => { if (event.minute < 24 * 60 && event.minute <= current) index = i; });
     return index;
   }
-  if (hour === 0 && minute < 7) {
+  if (day === 25 && hour === 0) {
     let index = 3;
     EVENTS.forEach((event, i) => { if (event.minute >= 24 * 60 && event.minute <= current + 24 * 60) index = i; });
     return index;
   }
-  if (hour === 0 && minute >= 7) return 5;
+  if (day === 25 && hour > 0) return 5;
   return -1;
 }
 
