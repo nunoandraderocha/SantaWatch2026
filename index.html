@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07100e">
+  <meta name="description" content="Santa Watch 2026 — Centro de vigilância especial de Matosinhos.">
+  <title>Santa Watch 2026 · Matosinhos</title>
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Santa Watch início"><span class="brand-mark">SW</span><span>SANTA WATCH <small>OPERAÇÕES ESPECIAIS · 2026</small></span></a>
+    <div class="top-status"><span class="pulse"></span> SISTEMA OPERACIONAL <span class="divider">|</span><span id="local-clock">--:--:--</span> <span class="tz">WET</span></div>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <div><p class="eyebrow">CENTRO DE COORDENAÇÃO · MATOSINHOS, PORTUGAL</p><h1>Operação <em>Noite de Natal</em></h1><p class="subline">Monitorização especial do espaço aéreo e zonas costeiras.</p></div>
+      <div class="countdown-panel"><span class="eyebrow">CONTAGEM PARA A OPERAÇÃO</span><strong id="countdown">--d --:--:--</strong><span id="countdown-label">A aguardar janela operacional</span></div>
+    </section>
+
+    <section class="alert-strip" id="alert-strip"><span class="alert-icon">!</span><div><strong id="alert-title">VIGILÂNCIA DE ROTINA</strong><span id="alert-message">Todas as unidades em estado de prontidão. Sem ocorrências relevantes.</span></div><span class="alert-time" id="alert-time">LIVE</span></section>
+
+    <div class="dashboard">
+      <section class="main-column">
+        <article class="panel camera-panel">
+          <div class="panel-heading"><div><span class="eyebrow">FEED PRINCIPAL</span><h2 id="camera-title">PT-001 · Praça Guilherme Pinto</h2></div><span class="live-tag"><i></i> AO VIVO</span></div>
+          <div class="camera-view" id="camera-view" data-scene="square">
+            <div class="camera-scene" aria-hidden="true"><div class="scene-sky"></div><div class="scene-glow"></div><div class="scene-building"></div><div class="scene-ground"></div><div class="scene-object" id="scene-object"></div></div>
+            <div class="scanlines"></div><div class="noise"></div>
+            <div class="cam-top"><span id="cam-code">CAM 01 / MATOSINHOS CENTRO</span><span>REC <b class="rec-dot">●</b></span></div>
+            <div class="cam-bottom"><span id="cam-coords">41°11' N · 8°41' W</span><span id="cam-date">19/12/2026</span></div>
+            <div class="crosshair"><i></i></div><div class="detection-box" id="detection-box"><span>OBJECTO NÃO IDENTIFICADO</span></div>
+            <div class="night-label">NIGHT VISION · IR 04</div>
+          </div>
+          <div class="camera-caption"><span id="camera-description">Vista de vigilância do centro de Matosinhos.</span><span id="camera-index">01 / 04</span></div>
+        </article>
+
+        <section class="panel camera-list-panel">
+          <div class="panel-heading"><div><span class="eyebrow">REDE DE OBSERVAÇÃO</span><h2>Câmaras disponíveis</h2></div><span class="muted">4 UNIDADES</span></div>
+          <div class="camera-list" id="camera-list">
+            <button class="camera-choice active" data-camera="square"><span class="cam-thumb thumb-square">01</span><span><b>PT-001 · Praça</b><small>Guilherme Pinto · Centro</small></span><span class="cam-state">ONLINE</span></button>
+            <button class="camera-choice" data-camera="beach"><span class="cam-thumb thumb-beach">02</span><span><b>PT-002 · Praia</b><small>Praia de Matosinhos</small></span><span class="cam-state">ONLINE</span></button>
+            <button class="camera-choice" data-camera="port"><span class="cam-thumb thumb-port">03</span><span><b>PT-003 · Porto</b><small>Porto de Leixões</small></span><span class="cam-state">ONLINE</span></button>
+            <button class="camera-choice" data-camera="lighthouse"><span class="cam-thumb thumb-light">04</span><span><b>PT-004 · Farol</b><small>Farol de Leça</small></span><span class="cam-state">ONLINE</span></button>
+          </div>
+        </section>
+
+        <section class="panel timeline-panel">
+          <div class="panel-heading"><div><span class="eyebrow">REGISTO DE ACTIVIDADE</span><h2>Linha temporal</h2></div><span class="muted">24—25 DEZ</span></div>
+          <ol class="timeline" id="timeline">
+            <li><time>23:35</time><span>Deteção de movimento no horizonte marítimo</span><b>EM ESPERA</b></li>
+            <li><time>23:43</time><span>Verificação do Porto de Leixões</span><b>EM ESPERA</b></li>
+            <li><time>23:50</time><span>Sobrevoo da Praia de Matosinhos</span><b>EM ESPERA</b></li>
+            <li><time>23:56</time><span>Aproximação ao centro da cidade</span><b>EM ESPERA</b></li>
+            <li><time>00:00</time><span>Passagem pela Praça Guilherme Pinto</span><b>EM ESPERA</b></li>
+            <li><time>00:07</time><span>Saída da área de monitorização</span><b>EM ESPERA</b></li>
+          </ol>
+        </section>
+      </section>
+
+      <aside class="side-column">
+        <section class="panel map-panel"><div class="panel-heading"><div><span class="eyebrow">LOCALIZAÇÃO</span><h2>Sector Matosinhos</h2></div><span class="map-live">● TRACKING</span></div><div id="map" aria-label="Mapa de Matosinhos com localização das câmaras"></div><div class="map-legend"><span><i class="legend-camera"></i> Câmara CCTV</span><span><i class="legend-route"></i> Rota prevista</span></div></section>
+        <section class="panel status-panel"><div class="panel-heading"><div><span class="eyebrow">ESTADO DA REDE</span><h2>Unidades de vigilância</h2></div></div><div class="status-row"><span>Alimentação</span><b class="good">ESTÁVEL</b></div><div class="status-row"><span>Comunicações</span><b class="good">ESTÁVEL</b></div><div class="status-row"><span>Radar costeiro</span><b class="good">ACTIVO</b></div><div class="status-row"><span>Objectos monitorizados</span><b id="tracked-count">00</b></div></section>
+        <section class="panel log-panel"><div class="panel-heading"><div><span class="eyebrow">COMUNICAÇÕES</span><h2>Diário de operações</h2></div><span class="muted">SYSTEM LOG</span></div><div class="log-entries" id="log-entries"><p><time>21:00:00</time><span>Sistema iniciado. Todas as câmaras disponíveis.</span></p><p><time>21:00:02</time><span>Ligação ao centro de coordenação estabelecida.</span></p><p><time>21:00:04</time><span>Janela especial agendada para 24/12.</span></p></div></section>
+        <section class="panel control-panel"><div class="panel-heading"><div><span class="eyebrow">FERRAMENTAS</span><h2>Modo de ensaio</h2></div><span class="test-tag">SIMULAÇÃO</span></div><p>Avança pela sequência narrativa sem alterar a hora do dispositivo.</p><div class="test-controls"><button id="test-prev" aria-label="Evento anterior">←</button><button id="test-toggle">INICIAR ENSAIO</button><button id="test-next" aria-label="Evento seguinte">→</button></div><button class="reset-test" id="test-reset">Repor relógio real</button></section>
+      </aside>
+    </div>
+    <footer><span>SANTA WATCH 2026 <b>·</b> SIMULAÇÃO NARRATIVA</span><span>MATOSINHOS, PORTUGAL <b>·</b> TODOS OS SISTEMAS NOMINAIS</span></footer>
+  </main>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
