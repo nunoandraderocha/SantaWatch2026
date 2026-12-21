@@ -26,3 +26,19 @@ Activar GitHub Pages em **Settings → Pages → Deploy from a branch**, escolhe
 
 ## Personalização
 A sequência horária e as mensagens encontram-se em `js/timeline.js`; os locais e coordenadas aproximadas estão em `js/cameras.js`.
+
+
+## Vídeos CCTV
+
+Os vídeos são opcionais. Enquanto um vídeo não existir ou não puder ser reproduzido, a câmara mantém o cenário visual de reserva.
+
+Coloca os ficheiros MP4 nesta pasta, usando exactamente estes nomes:
+
+| Câmara | Ficheiro |
+|---|---|
+| PT-001 · Praça Guilherme Pinto | `assets/cameras/pt-001-praca.mp4` |
+| PT-002 · Praia de Matosinhos | `assets/cameras/pt-002-praia.mp4` |
+| PT-003 · Porto de Leixões | `assets/cameras/pt-003-porto.mp4` |
+| PT-004 · Farol de Leça | `assets/cameras/pt-004-farol.mp4` |
+
+Recomendações: MP4 com vídeo H.264, 16:9, 8–12 segundos, sem áudio, sem texto incorporado e com câmara fixa. A interface aplica os elementos CCTV (REC, data/hora, coordenadas e deteção) por cima do vídeo.
