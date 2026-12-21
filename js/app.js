@@ -143,6 +143,7 @@ $("test-prev").addEventListener("click", () => {
   $("test-toggle").textContent = "AVANÇAR ENSAIO"; renderState(lisbonNow());
 });
 $("test-reset").addEventListener("click", () => { testIndex = null; lastLogKey = ""; $("test-toggle").textContent = "INICIAR ENSAIO"; addLog("Modo de ensaio terminado. Relógio real retomado."); renderState(lisbonNow()); });
+selectCamera(selectedCamera);
 initMap();
 renderState(lisbonNow());
 setInterval(() => renderState(lisbonNow()), 1000);
