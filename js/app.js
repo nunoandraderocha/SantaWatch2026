@@ -32,8 +32,31 @@ function selectCamera(id) {
   $("camera-description").textContent = camera.description;
   $("camera-index").textContent = Object.keys(CAMERAS).indexOf(id) + 1 + " / 04";
   $("camera-view").dataset.scene = id;
+  setCameraVideo(camera);
   document.querySelectorAll(".camera-choice").forEach(button => button.classList.toggle("active", button.dataset.camera === id));
   Object.entries(markers).forEach(([key, marker]) => marker.setStyle({ color: key === id ? "#e4c47d" : "#b9dca8", fillColor: key === id ? "#e4c47d" : "#b9dca8" }));
+}
+function setCameraVideo(camera) {
+  const video = $("camera-video");
+  const view = $("camera-view");
+  if (!video || !camera.video) {
+    view.classList.remove("has-video");
+    if (video) { video.pause(); video.removeAttribute("src"); video.load(); }
+    return;
+  }
+  const nextSource = new URL(camera.video, document.baseURI).href;
+  if (video.src === nextSource) return;
+  view.classList.remove("has-video");
+  video.pause();
+  video.src = camera.video;
+  video.load();
+  const reveal = () => {
+    if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) view.classList.add("has-video");
+    video.play().catch(() => view.classList.remove("has-video"));
+  };
+  video.addEventListener("canplay", reveal, { once: true });
+  video.addEventListener("error", () => view.classList.remove("has-video"), { once: true });
+  if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) reveal();
 }
 function renderTimeline(index) {
   document.querySelectorAll("#timeline li").forEach((item, i) => {
